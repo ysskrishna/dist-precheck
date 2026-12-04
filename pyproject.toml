@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dist-precheck"
+version = "0.2.0"
+description = "Fail a release before upload if PyPI would reject it: archive format problems, and a first-upload name that is taken, a stdlib module, or 'too similar to an existing project'."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "ysskrishna", email = "sivasaikrishnassk@gmail.com" }]
+keywords = ["pypi", "packaging", "release", "twine", "sdist", "wheel", "github-action", "name"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Build Tools",
+  "Topic :: System :: Archiving :: Packaging",
+  "Environment :: Console",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/ysskrishna/dist-precheck"
+Issues = "https://github.com/ysskrishna/dist-precheck/issues"
+Changelog = "https://github.com/ysskrishna/dist-precheck/blob/main/CHANGELOG.md"
+
+[project.scripts]
+dist-precheck = "dist_precheck:main"
+
+[tool.setuptools]
+packages = ["dist_precheck"]
+
+[tool.setuptools.package-data]
+dist_precheck = ["stdlib_prohibited.txt"]

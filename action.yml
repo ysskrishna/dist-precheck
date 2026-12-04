@@ -1,0 +1,22 @@
+name: "PyPI dist precheck"
+description: "Fail the release before upload if PyPI would reject it: archive problems, or a first-upload name that is taken, stdlib, or too similar to an existing project."
+branding: { icon: "package", color: "blue" }
+inputs:
+  path: { description: "Directory with the built distributions", default: "dist" }
+  name-check: { description: "On a first upload, check the project name against PyPI's name rules (needs network)", default: "true" }
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        DPC_PATH: ${{ inputs.path }}
+        DPC_NAME_CHECK: ${{ inputs.name-check }}
+        PYTHONPATH: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        shopt -s nullglob
+        FILES=("${DPC_PATH}"/*.whl "${DPC_PATH}"/*.tar.gz)
+        [ "${#FILES[@]}" -gt 0 ] || { echo "::error::no .whl or .tar.gz in ${DPC_PATH}"; exit 1; }
+        ARGS=()
+        [ "${DPC_NAME_CHECK}" = "true" ] || ARGS+=("--no-name-check")
+        python3 -m dist_precheck "${FILES[@]}" "${ARGS[@]+"${ARGS[@]}"}"
