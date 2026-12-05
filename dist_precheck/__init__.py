@@ -240,10 +240,22 @@ def project_exists(name, url=SIMPLE_URL):
             return False
         raise
 
+USAGE = """usage: dist-precheck <dist files>... [--no-name-check]
+       dist-precheck name <project>... [--no-suggest]
+       dist-precheck --version
+
+Check built wheels and sdists against PyPI's upload rules, and on a first upload
+check the project name. Exit 1 if PyPI would reject anything.
+
+  --no-name-check  skip the first-upload name check (no network needed)
+  --no-suggest     with 'name', do not print free alternative names"""
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv[:1] == ["--version"]:
         print(__version__); return 0
+    if argv[:1] in (["-h"], ["--help"]):
+        print(USAGE); return 0
     if argv[:1] == ["name"]:
         if len(argv) < 2:
             print("usage: dist-precheck name <project> [<project>...] [--no-suggest]"); return 2
@@ -261,7 +273,7 @@ def main(argv=None):
     skip_name = "--no-name-check" in argv
     files = [f for f in argv if f.endswith((".whl", ".tar.gz"))]
     if not files:
-        print("usage: dist-precheck dist/*.whl dist/*.tar.gz [--no-name-check]\n       dist-precheck name <project>"); return 2
+        print(USAGE); return 2
     errors = 0
     for f in files:
         res = check_wheel(f) if f.endswith(".whl") else check_sdist(f)
