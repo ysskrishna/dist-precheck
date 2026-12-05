@@ -71,8 +71,8 @@ dist-precheck dist/*
 ```
 
 ```
-OK   dist_precheck-0.2.0-py3-none-any.whl
-OK   dist_precheck-0.2.0.tar.gz
+OK   dist_precheck-1.0.0-py3-none-any.whl
+OK   dist_precheck-1.0.0.tar.gz
 NAME dist-precheck: FREE 'dist-precheck' is free and passes PyPI's public name rules (admin-prohibited names can't be checked)
 ```
 
