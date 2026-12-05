@@ -4,6 +4,7 @@
 [![Python Version](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/downloads/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/ysskrishna/dist-precheck/blob/main/LICENSE)
 [![Tests](https://github.com/ysskrishna/dist-precheck/actions/workflows/test.yml/badge.svg)](https://github.com/ysskrishna/dist-precheck/actions/workflows/test.yml)
+[![GitHub Marketplace](https://img.shields.io/badge/Marketplace-PyPI%20dist%20precheck-blue?logo=github)](https://github.com/marketplace/actions/pypi-dist-precheck)
 [![PyPI](https://img.shields.io/pypi/v/dist-precheck)](https://pypi.org/project/dist-precheck/)
 [![PyPI Downloads](https://static.pepy.tech/personalized-badge/dist-precheck?period=total&units=INTERNATIONAL_SYSTEM&left_color=GREY&right_color=BLUE&left_text=downloads)](https://pepy.tech/projects/dist-precheck)
 [![Author site](https://img.shields.io/badge/author-ysskrishna.space-informational)](https://ysskrishna.space)
@@ -80,7 +81,7 @@ Each file gets `OK` or `FAIL` with its problems listed. The name check runs only
 
 ## Use as a GitHub Action
 
-Add the action between the build step and the publish step:
+Also listed on the [GitHub Marketplace](https://github.com/marketplace/actions/pypi-dist-precheck). Add the action between the build step and the publish step:
 
 ```yaml
 jobs:
