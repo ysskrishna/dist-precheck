@@ -123,7 +123,7 @@ def check_sdist(path):
     if "gnu" in kinds: out.append(("WARN", "GNU-format tar (allowed today; PyPI plans to reject, see pypi/warehouse#21012). Use tar --format=pax or a build backend"))
     return out
 
-__version__ = "0.2.0"
+__version__ = "1.0.0"
 
 # ---------------------------------------------------------------- name checks
 # Mirrors pypi/warehouse ProjectService.check_project_name (warehouse/packaging/services.py):

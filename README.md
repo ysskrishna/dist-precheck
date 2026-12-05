@@ -71,8 +71,8 @@ dist-precheck dist/*
 ```
 
 ```
-OK   dist_precheck-0.2.0-py3-none-any.whl
-OK   dist_precheck-0.2.0.tar.gz
+OK   dist_precheck-1.0.0-py3-none-any.whl
+OK   dist_precheck-1.0.0.tar.gz
 NAME dist-precheck: FREE 'dist-precheck' is free and passes PyPI's public name rules (admin-prohibited names can't be checked)
 ```
 
@@ -95,7 +95,7 @@ jobs:
         with:
           python-version: "3.13"
       - run: python -m pip install build && python -m build
-      - uses: ysskrishna/dist-precheck@v0
+      - uses: ysskrishna/dist-precheck@v1
       - uses: pypa/gh-action-pypi-publish@release/v1
 ```
 

@@ -3,7 +3,7 @@ name: "Publish"
 on:
   push:
     tags:
-      # Publish on full version tags, e.g., v0.1.0
+      # Publish on full version tags, e.g., v1.0.0
       - "v*.*.*"
 
 concurrency:

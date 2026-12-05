@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.2.0]
+## [1.0.0] - 2026-12-05
 
 ### Added
 
@@ -14,9 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Free alternatives for a refused or taken name, checked with the same rules. `--no-suggest` turns them off
 - `--no-name-check` and the action input `name-check: false` for offline runs
 - Archive checks from PyPI's 18 Nov 2026 rules: ZIP data descriptors, trailing or prepended bytes, member comments, duplicate entries, bad file names, `linux_x86_64` tags, and V7, sparse or vendor-pax tar members. Archive-level ZIP comments and GNU tarballs are warnings
-- GitHub Action (`ysskrishna/dist-precheck@v0`) with `path` and `name-check` inputs
+- GitHub Action (`ysskrishna/dist-precheck@v1`) with `path` and `name-check` inputs
 - `--help` and `--version`
 - Zero runtime dependencies
 - Python 3.9+
 
-[0.2.0]: https://github.com/ysskrishna/dist-precheck/releases/tag/v0.2.0
+[1.0.0]: https://github.com/ysskrishna/dist-precheck/releases/tag/v1.0.0
