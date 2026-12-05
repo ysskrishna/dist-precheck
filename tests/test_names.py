@@ -93,6 +93,12 @@ class FirstUpload(unittest.TestCase):
     def test_no_name_check_flag(self):
         code, out = self.run_main([make_wheel(self.d, "RedStar"), "--no-name-check"], exists=False)
         self.assertEqual(code, 0); self.assertNotIn("NAME", out)
+    def test_help_exits_zero(self):
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertEqual(dp.main(["--help"]), 0)
+            self.assertEqual(dp.main([]), 2)
+        self.assertIn("--no-name-check", out.getvalue())
     def test_offline_warns_not_fails(self):
         out = io.StringIO()
         with mock.patch.object(dp, "project_exists", side_effect=OSError("offline")), redirect_stdout(out):

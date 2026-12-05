@@ -1,35 +1,60 @@
-[build-system]
-requires = ["setuptools>=77"]
-build-backend = "setuptools.build_meta"
-
 [project]
 name = "dist-precheck"
 version = "0.2.0"
-description = "Fail a release before upload if PyPI would reject it: archive format problems, and a first-upload name that is taken, a stdlib module, or 'too similar to an existing project'."
+description = "Fail a Python release before upload if PyPI would reject it: archive format problems, or a first-upload name that is taken, a stdlib module, or too similar to an existing project."
 readme = "README.md"
 requires-python = ">=3.9"
-license = "MIT"
-license-files = ["LICENSE"]
-authors = [{ name = "ysskrishna", email = "sivasaikrishnassk@gmail.com" }]
-keywords = ["pypi", "packaging", "release", "twine", "sdist", "wheel", "github-action", "name"]
+authors = [
+  {name = "Y. Siva Sai Krishna", email = "sivasaikrishnassk@gmail.com"}
+]
+license = {text = "MIT"}
 classifiers = [
   "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
   "Topic :: Software Development :: Build Tools",
   "Topic :: System :: Archiving :: Packaging",
-  "Environment :: Console",
+]
+keywords = [
+  "pypi",
+  "packaging",
+  "release",
+  "twine",
+  "sdist",
+  "wheel",
+  "github-action",
 ]
 dependencies = []
 
+[dependency-groups]
+dev = [
+  "pytest",
+]
+
 [project.urls]
 Homepage = "https://github.com/ysskrishna/dist-precheck"
+Repository = "https://github.com/ysskrishna/dist-precheck.git"
 Issues = "https://github.com/ysskrishna/dist-precheck/issues"
 Changelog = "https://github.com/ysskrishna/dist-precheck/blob/main/CHANGELOG.md"
 
 [project.scripts]
 dist-precheck = "dist_precheck:main"
 
-[tool.setuptools]
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
 packages = ["dist_precheck"]
 
-[tool.setuptools.package-data]
-dist_precheck = ["stdlib_prohibited.txt"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
