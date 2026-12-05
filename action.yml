@@ -1,5 +1,5 @@
 name: "PyPI dist precheck"
-description: "Fail the release before upload if PyPI would reject it: archive problems, or a first-upload name that is taken, stdlib, or too similar to an existing project."
+description: "Fail a Python release before upload when PyPI would reject it: broken wheels or sdists, or a taken or look-alike name."
 branding: { icon: "package", color: "blue" }
 inputs:
   path: { description: "Directory with the built distributions", default: "dist" }

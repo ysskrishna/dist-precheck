@@ -1,6 +1,6 @@
 [project]
 name = "dist-precheck"
-version = "1.0.0"
+version = "1.0.1"
 description = "Fail a Python release before upload if PyPI would reject it: archive format problems, or a first-upload name that is taken, a stdlib module, or too similar to an existing project."
 readme = "README.md"
 requires-python = ">=3.9"
