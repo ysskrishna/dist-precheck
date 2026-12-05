@@ -4,7 +4,7 @@
 
 Only the latest release of dist-precheck receives security fixes.
 
-Upgrade with `pip install -U dist-precheck`. In GitHub Actions, `ysskrishna/dist-precheck@v0` always points to the latest 0.x release.
+Upgrade with `pip install -U dist-precheck`. In GitHub Actions, `ysskrishna/dist-precheck@v1` always points to the latest 1.x release.
 
 ## Reporting a vulnerability
 

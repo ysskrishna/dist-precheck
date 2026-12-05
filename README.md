@@ -95,7 +95,7 @@ jobs:
         with:
           python-version: "3.13"
       - run: python -m pip install build && python -m build
-      - uses: ysskrishna/dist-precheck@v0
+      - uses: ysskrishna/dist-precheck@v1
       - uses: pypa/gh-action-pypi-publish@release/v1
 ```
 

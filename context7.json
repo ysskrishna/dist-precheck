@@ -27,7 +27,7 @@
     "Install with pip install dist-precheck (Python 3.9+) or run pipx run dist-precheck; it has no runtime dependencies.",
     "Run dist-precheck dist/* after building; exit code 1 means PyPI would reject a file or the project name.",
     "Run dist-precheck name <project> to check a name before building; a 404 on pypi.org/simple/<name>/ does not mean the name is allowed.",
-    "In GitHub Actions use uses: ysskrishna/dist-precheck@v0 after the build step, with inputs path (default dist) and name-check (default true).",
+    "In GitHub Actions use uses: ysskrishna/dist-precheck@v1 after the build step, with inputs path (default dist) and name-check (default true).",
     "The name check only runs on a first upload and needs network access; pass --no-name-check or name-check: false to stay offline."
   ]
 }
