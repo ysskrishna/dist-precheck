@@ -1,4 +1,4 @@
-name: "PyPI dist precheck"
+name: "PyPI Dist Precheck"
 description: "Fail a Python release before upload when PyPI would reject it: broken wheels or sdists, or a taken or look-alike name."
 branding: { icon: "package", color: "blue" }
 inputs:

@@ -1,4 +1,4 @@
-# Contributing to dist-precheck
+# Contributing to Dist Precheck
 
 Thank you for your interest in contributing to `dist-precheck`! This document provides guidelines and instructions for contributing.
 
