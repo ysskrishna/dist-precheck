@@ -1,10 +1,10 @@
-# dist-precheck
+# Dist Precheck
 
 
 [![Python Version](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/downloads/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/ysskrishna/dist-precheck/blob/main/LICENSE)
 [![Tests](https://github.com/ysskrishna/dist-precheck/actions/workflows/test.yml/badge.svg)](https://github.com/ysskrishna/dist-precheck/actions/workflows/test.yml)
-[![GitHub Marketplace](https://img.shields.io/badge/Marketplace-PyPI%20dist%20precheck-blue?logo=github)](https://github.com/marketplace/actions/pypi-dist-precheck)
+[![GitHub Marketplace](https://img.shields.io/badge/Marketplace-PyPI%20Dist%20Precheck-blue?logo=github)](https://github.com/marketplace/actions/pypi-dist-precheck)
 [![PyPI](https://img.shields.io/pypi/v/dist-precheck)](https://pypi.org/project/dist-precheck/)
 [![PyPI Downloads](https://static.pepy.tech/personalized-badge/dist-precheck?period=total&units=INTERNATIONAL_SYSTEM&left_color=GREY&right_color=BLUE&left_text=downloads)](https://pepy.tech/projects/dist-precheck)
 [![Author site](https://img.shields.io/badge/author-ysskrishna.space-informational)](https://ysskrishna.space)
@@ -22,13 +22,13 @@ Fail a Python release before upload when PyPI would reject it.
 - **Zero dependencies**: only the Python standard library, Python 3.9+
 - **Offline mode**: `--no-name-check` runs the archive checks without network access
 
-## Why dist-precheck?
+## Why Dist Precheck?
 
 A 404 from `pypi.org/simple/<name>/` does not mean PyPI will let you register the name. PyPI also refuses stdlib module names and any name that is "too similar to an existing project", and you only find out with a `400` at upload time. `RedStar` was free on the simple index and still got refused, because `red-star` exists.
 
-The similarity rule is Warehouse's `ultranormalize_name`: drop `.`, `_` and `-`, read `l` and `i` as `1` and `o` as `0`, lowercase, then compare against every project on PyPI. dist-precheck downloads the PEP 691 simple index once a day (about 10 MB) and runs the same comparison locally.
+The similarity rule is Warehouse's `ultranormalize_name`: drop `.`, `_` and `-`, read `l` and `i` as `1` and `o` as `0`, lowercase, then compare against every project on PyPI. Dist Precheck downloads the PEP 691 simple index once a day (about 10 MB) and runs the same comparison locally.
 
-`twine check` validates metadata only. PyPI has been tightening what it accepts in the archive itself ([blog, 18 Nov 2026](https://blog.pypi.org/posts/2026-11-18-stricter-checks-for-uploaded-sdists/), [docs.pypi.org/archives](https://docs.pypi.org/archives/)), and dist-precheck checks those rules too.
+`twine check` validates metadata only. PyPI has been tightening what it accepts in the archive itself ([blog, 18 Nov 2026](https://blog.pypi.org/posts/2026-11-18-stricter-checks-for-uploaded-sdists/), [docs.pypi.org/archives](https://docs.pypi.org/archives/)), and Dist Precheck checks those rules too.
 
 Checked against 25 names PyPI really refused in Oct to Dec 2026 (25 of 25 flagged) and the 40 newest accepted projects on 5 Dec 2026 (0 flagged). See `tests/validate_real.py`.
 
@@ -120,7 +120,7 @@ The action runs with the runner's `python3` (3.9 or newer) and installs nothing.
 | V7 tar headers, GNU and pax sparse members, pax vendor extensions (`SCHILY.*`, `LIBARCHIVE.*`) | ERROR |
 | Archive-level ZIP comment, GNU-format tarball | WARN (PyPI says it will reject these next) |
 
-If the project already exists on PyPI, the name check is skipped: dist-precheck cannot tell whether you own it, and an upload to someone else's project fails with 403 anyway. Admin-prohibited names are not public, so they cannot be checked. That includes some deleted names.
+If the project already exists on PyPI, the name check is skipped: Dist Precheck cannot tell whether you own it, and an upload to someone else's project fails with 403 anyway. Admin-prohibited names are not public, so they cannot be checked. That includes some deleted names.
 
 ## CLI Reference
 
@@ -152,7 +152,7 @@ We welcome contributions! Please see our [Contributing Guide](https://github.com
 
 ## Built and maintained by
 
-dist-precheck is built and maintained by:
+Dist Precheck is built and maintained by:
 
 | | Name | GitHub | Role |
 |---|------|--------|------|
